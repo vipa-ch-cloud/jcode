@@ -1,0 +1,10 @@
+__pycache__/
+.claude/
+voice-sample.wav
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+android/app/src/main/jniLibs/
+JCode-dist/

@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html, body { margin: 0; height: 100%; background: transparent; font: 14px sans-serif; color: #fbeee6; }
+.card { position: fixed; left: 10px; right: 10px; bottom: 8px; padding: 18px; text-align: center; border-radius: 22px; background: rgba(33,25,21,.9);
+  border: 1px solid rgba(232,188,147,.5); box-shadow: 0 0 22px rgba(232,188,147,.28), inset 0 0 46px rgba(232,188,147,.11); }
+svg { width: 110px; height: 110px; filter: drop-shadow(0 0 10px #e8bc93); fill: none; stroke: #e8bc93; animation: spin 6s linear infinite; }
+h1 { margin: 8px 0; font-size: 17px; letter-spacing: 6px; color: #e8bc93; }
+button { display: none; margin-top: 12px; padding: 9px 18px; border-radius: 999px; border: 1px solid #e8bc93; background: #3a2a1f; color: #fbeee6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+<div class="card">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke-width="2"/><circle cx="50" cy="50" r="33" stroke-width="12" stroke-dasharray="14 6"/><circle cx="50" cy="50" r="17" stroke-width="2"/><path d="M50 40 59 56 41 56Z" stroke-width="2"/></svg>
+  <h1>J.A.R.V.I.S.</h1>
+  <div id="text">Поднимаю мост…</div>
+  <button id="app">Открыть приложение</button>
+</div>
+<script>
+// a tap outside the card closes the sheet
+document.addEventListener('click', (e) => { if (!e.target.closest('.card')) JNative.hide(); });
+document.getElementById('app').onclick = () => JNative.openApp();
+function tell(text, stuck) {
+  document.getElementById('text').textContent = text;
+  document.getElementById('app').style.display = stuck ? 'inline-block' : 'none';
+  document.querySelector('svg').style.animationPlayState = stuck ? 'paused' : 'running';
+}
+</script>

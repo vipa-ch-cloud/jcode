@@ -1,0 +1,37 @@
+appId: me.v1pach.jcode
+productName: JCode
+# Electron зашивается внутрь AppImage: системный electron/Node не нужен.
+electronVersion: 44.11.2
+directories:
+  output: JCode-dist/linux
+  buildResources: linux
+# voice.py запускается через spawn: файл должен лежать на диске, а не внутри asar
+asarUnpack:
+  - voice.py
+files:
+  - main.js
+  - preload.js
+  - renderer.js
+  - popup.js
+  - index.html
+  - style.css
+  - vpn.js
+  - opencode.js
+  - ollama.js
+  - uitool.js
+  - actions.js
+  - actions-win.js
+  - voice.py
+  - arc.svg
+  - arc.png
+  - package.json
+  - vendor/**
+extraResources:
+  - { from: arc.svg, to: arc.svg }
+linux:
+  target:
+    - AppImage
+    - tar.gz
+  category: Development
+  icon: icon.png
+  artifactName: JCode-${version}-${arch}.${ext}

@@ -1,0 +1,95 @@
+/* The desktop hologram folded into a portrait screen: the same cards, tilt, glow and scanlines (style.css),
+   only placed one under another. Two states: the whole console, or body.talking where the chat takes over. */
+html, body { background: #04070b; }
+body { perspective: 900px; perspective-origin: 50% 42%; }
+/* the living backdrop: a floor grid running towards the viewer and a drifting glow */
+body::before, body::after { content: ''; position: fixed; pointer-events: none; z-index: -1; }
+body::before { inset: -20%; translate: var(--px, 0) var(--py, 0);
+  background: radial-gradient(closest-side at 50% 32%, color-mix(in srgb, var(--c) 30%, transparent), transparent 75%),
+    radial-gradient(closest-side at 82% 78%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+  animation: drift 11s ease-in-out infinite alternate; }
+body::after { inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 33px, color-mix(in srgb, var(--c) 13%, transparent) 33px 34px),
+    repeating-linear-gradient(90deg, transparent 0 33px, color-mix(in srgb, var(--c) 13%, transparent) 33px 34px);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 85%); animation: gridrun 4s linear infinite; }
+@keyframes drift { to { transform: translate(5%, 4%) scale(1.08); } }
+@keyframes gridrun { to { background-position: 0 34px, 0 0; } }
+
+.card { border-radius: 22px; background-color: rgba(var(--surface), .7); }
+#core, #context, #menu, #chat, #canvas { left: 10px; right: 10px; width: auto; transform-origin: center; }
+#core { top: 8px; height: 238px; gap: 0; }
+#core #reactor { width: 164px !important; height: 164px !important; }
+#core h1 { font-size: 19px; margin-top: 8px; }
+#drawer { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; font-size: 18px; border: 1px solid var(--line); }
+
+#context { top: 254px; height: 176px; bottom: auto; padding: 10px 14px; display: grid; gap: 4px 12px; overflow: hidden;
+  grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "seg seg" "rings stats" "resets stats"; }
+#context > h4, #context #graph { display: none; }
+#provider { grid-area: seg; }
+#limits, #freeNote { grid-area: rings; align-self: center; }
+#freeNote { max-width: 170px; padding: 0; }
+#context .resets { display: block; grid-area: resets; font-size: 9px; letter-spacing: 0; }
+#context #checked { display: none; }
+#context dl { grid-area: stats; align-self: center; font-size: 12px; }
+figure { width: 72px; }
+figure svg { width: 62px; height: 62px; }
+figure b { top: 20px; font-size: 13px; }
+figcaption { font-size: 9px; }
+body[data-provider=opencode] .resets, body[data-provider=ollama] .resets { display: none; }
+
+#menu { top: 438px; bottom: auto; height: 62px; padding: 9px; }
+.pills { flex-direction: row; gap: 6px; }
+.pills > * { height: 42px; font-size: 12px; padding: 4px 8px; flex: 1 1 0; width: 0; }
+#mini { display: none; }
+
+#chat { top: 508px; bottom: 8px; padding: 10px; }
+#chat header, #chat #tabs { flex: none; }
+#chat header { flex-wrap: wrap; }
+/* what the phone has not: wake word switch (it is in the settings), voice engines, window buttons, plugins, TUN, screenshots */
+#wake, #stable, [data-win], #plugins, #vpn, #eyes { display: none !important; }
+header .grow { display: none; }
+
+@media (max-height: 760px) {
+  #core { height: 176px; } #core #reactor { width: 104px !important; height: 104px !important; }
+  #context { top: 190px; } #menu { top: 374px; } #chat { top: 444px; }
+}
+
+body.talking #core { height: 84px; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 8px 14px; }
+body.talking #core #reactor { width: 64px !important; height: 64px !important; flex: none; }
+body.talking #core h1 { margin: 0 0 14px; font-size: 16px; }
+body.talking #core #status { position: absolute; left: 92px; bottom: 12px; }
+body.talking #drawer { top: 21px; }
+body.talking #context, body.talking #menu { display: none; }
+body.talking #chat { top: 100px; }
+
+#canvas { top: 100px; height: 52%; z-index: 30; }
+textarea, input { font-size: 16px; }
+.popup { left: 8px !important; width: calc(100vw - 16px) !important; }
+#bridge { grid-column: 1 / -1; }
+#drawer + #bridge, #core #bridge { position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; padding: 0; font-size: 17px; border: 1px solid var(--line); border-radius: 999px; }
+body.talking #bridge { display: none; }
+
+/* the assistant sheet over other apps: what was on the screen stays visible */
+html:has(body.overlay), body.overlay { background: transparent !important; }
+body.overlay::before, body.overlay::after { display: none; }
+body.overlay .card { background-color: rgba(var(--surface), .96); }
+body.overlay #chat { background-color: rgb(var(--surface)); }
+body.overlay #menu, body.overlay #bridge { display: none !important; }
+body.overlay #core { top: auto; bottom: calc(46% + 14px); height: 168px; right: calc(50% + 4px); flex-direction: column; justify-content: center; gap: 0; padding: 6px; }
+body.overlay #core #reactor { width: 108px !important; height: 108px !important; }
+body.overlay #core h1 { margin: 4px 0 0; font-size: 13px; letter-spacing: 4px; }
+body.overlay #core #status { position: static; font-size: 9px; letter-spacing: 1px; }
+body.overlay #context { display: flex !important; flex-direction: column; justify-content: center; left: calc(50% + 4px); top: auto; bottom: calc(46% + 14px); height: 168px; padding: 8px; gap: 6px; }
+body.overlay #context #provider, body.overlay #context .resets { display: none; }
+body.overlay #context dl { display: none; font-size: 11px; padding: 0 6px; }
+body.overlay:not([data-provider=claude]) #context dl { display: grid; }
+body.overlay #freeNote { max-width: none; }
+body.overlay #chat { top: auto; bottom: 6px; height: 46%; }
+body.overlay #drawer { top: 4px; right: 4px; width: 28px; height: 28px; font-size: 13px; }
+/* the keyboard leaves little room: the sheet keeps only the chat */
+@media (max-height: 520px) {
+  body.overlay #core, body.overlay #context { display: none !important; }
+  body.overlay #chat { height: calc(100% - 12px); }
+  #context, #menu, #core { display: none; }
+  #chat, body.talking #chat { top: 6px; }
+}

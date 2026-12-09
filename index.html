@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>JCode</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="core" class="card" data-depth="10">
+  <div id="reactor" title="Нажмите и говорите">
+<svg viewBox="0 0 256 256">
+<defs><radialGradient id="glow"><stop class="s0" offset="0"/><stop class="s1" offset=".4"/><stop class="s2" offset="1"/></radialGradient></defs>
+<circle class="body" cx="128" cy="128" r="124"/>
+<circle class="rim" cx="128" cy="128" r="119" stroke-width="3"/>
+<circle class="ticks" cx="128" cy="128" r="111" stroke-width="7" stroke-dasharray="1.5 8.18" pathLength="580"/>
+<circle class="rim thin" cx="128" cy="128" r="102" stroke-width="1.5"/>
+<g class="coils">
+  <circle class="coil" cx="128" cy="128" r="82" stroke-width="30" pathLength="100" stroke-dasharray="7.2 2.8"/>
+  <circle class="wire" cx="128" cy="128" r="82" stroke-width="30" pathLength="400" stroke-dasharray="1.2 2.8"/>
+</g>
+<circle class="rim" cx="128" cy="128" r="62" stroke-width="5"/>
+<circle class="arcs" cx="128" cy="128" r="53" stroke-width="3" pathLength="90" stroke-dasharray="20 10"/>
+<circle class="glow" cx="128" cy="128" r="48" fill="url(#glow)"/>
+<g class="tri"><path d="M128 92 L159 146 L97 146 Z" stroke-width="5"/><path d="M128 106 L147 139 L109 139 Z" stroke-width="2"/></g>
+</svg>
+  </div>
+  <h1>J.A.R.V.I.S.</h1>
+  <div id="status">СИСТЕМА ГОТОВА</div>
+</section>
+
+<section id="context" class="card" data-depth="6">
+  <h4>ТОКЕНЫ</h4>
+  <div class="seg" id="provider" title="Чем отвечает агент"><button data-p="claude">Claude Code</button><button data-p="opencode">OpenCode</button><button data-p="ollama">Ollama</button></div>
+  <div id="freeNote">OpenCode · бесплатные модели, лимитов нет</div>
+  <div class="gauges" id="limits" title="Обновить лимиты">
+    <figure><svg viewBox="0 0 80 80"><circle r="32" cx="40" cy="40"/><circle id="g5" class="val" r="32" cx="40" cy="40" pathLength="100"/></svg><b id="t5">—</b><figcaption>5 часов</figcaption></figure>
+    <figure><svg viewBox="0 0 80 80"><circle r="32" cx="40" cy="40"/><circle id="g7" class="val" r="32" cx="40" cy="40" pathLength="100"/></svg><b id="t7">—</b><figcaption>неделя</figcaption></figure>
+  </div>
+  <div class="resets"><div id="r5"></div><div id="r7"></div><div id="checked">запрашиваю лимиты…</div></div>
+  <dl>
+    <dt>Контекст</dt><dd id="ctx">—</dd>
+    <dt>Выход</dt><dd id="out">0</dd>
+    <dt>Инструменты</dt><dd id="tools">0</dd>
+    <dt>API-эквивалент</dt><dd id="cost">$0.00</dd>
+  </dl>
+  <canvas id="graph" width="520" height="100"></canvas>
+</section>
+
+<section id="menu" class="card" data-depth="8">
+  <div class="pills">
+    <select id="model" title="Модель">
+      <option value="">модель по умолчанию</option><option value="haiku">haiku</option>
+      <option value="sonnet">sonnet</option><option value="opus">opus</option><option value="fable">fable</option>
+    </select>
+    <button id="dir" title="Рабочая папка"></button>
+    <select id="sessions" title="Сессии"></select>
+  </div>
+  <button id="mini" title="Спрятать в трей (вернуть: «Джарвис»)"></button>
+</section>
+
+<section id="canvas" class="card hidden" data-depth="5">
+  <header>
+    <h4>ХОЛСТ</h4><span id="canvasTitle"></span>
+    <button id="canvasPrev" class="icon" title="Предыдущая">‹</button><span id="canvasAt"></span><button id="canvasNext" class="icon" title="Следующая">›</button>
+    <button id="canvasClose" class="icon" title="Закрыть">✕</button>
+  </header>
+  <div><img id="canvasImg" alt=""></div>
+</section>
+
+<main id="chat" class="card" data-depth="3">
+  <header>
+    <select id="theme" title="Цветовая схема">
+      <option value="cappuccino">Капучино</option><option value="arc">Arc</option>
+      <option value="mark">Mark 85</option><option value="matrix">Матрица</option>
+    </select>
+    <button id="wake" class="chip" title="Вызов голосом «Джарвис»">👂</button>
+    <button id="tts" class="chip" title="Озвучивать ответы">🔊</button>
+    <button id="stable" class="chip" title="Ровный голос (Piper): тон не скачет, но грубее">🎚</button>
+    <button id="eyes" class="chip" title="Разрешить модели просить снимок экрана">👁</button>
+    <button id="canvasOpen" class="chip hidden" title="Холст">🖼</button>
+    <button id="plugins" class="chip" title="Плагины Claude Code">🧩</button>
+    <button id="models" class="chip" title="Модели и лимиты">🧠</button>
+    <button id="cmds" class="chip" title="Команды">⚡</button>
+    <button id="vpn" class="chip" title="VPN (TUN)">🛡</button>
+    <button id="mem" class="chip" title="Синхронизировать память (MEMORY.md)">🔁</button>
+    <span class="grow"></span>
+    <button data-win="hide" class="icon" title="Спрятать в трей">–</button>
+    <button data-win="close" class="icon" title="Выйти">✕</button>
+  </header>
+  <nav id="tabs"></nav>
+  <div id="logs"></div>
+  <section id="panel" class="hidden"></section>
+  <div id="working" class="hidden"><i></i><span id="workText"></span><button type="button" id="abort" class="chip">прервать</button></div>
+  <div id="files"></div>
+  <div id="suggest" class="hidden"></div>
+  <form id="form">
+    <button type="button" id="attach" class="icon" title="Прикрепить файлы">📎</button>
+    <button type="button" id="mic" class="icon" title="Голосовой ввод">🎙</button>
+    <textarea id="input" rows="1" placeholder="Слушаю, сэр…"></textarea>
+    <button id="send" class="icon" title="Отправить">➤</button>
+  </form>
+</main>
+<script src="popup.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
